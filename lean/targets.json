@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-232225-AF2C-MitraNontrivialNondisturbanceDegree",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $A=\\{A_x\\}_{x\\in X}$ and $B=\\{B_y\\}_{y\\in Y}$ be POVMs on the same nonzero finite-dimensional complex Hilbert space, with finite nonempty outcome sets $X$ and $Y$. Use the same unsharpness parameter $p\\in(0,1]$ for both POVMs and set\n\n$$\nA^p_x=pA_x+(1-p)\\frac{I}{|X|},\n\\qquad\nB^p_y=pB_y+(1-p)\\frac{I}{|Y|}.\n$$\n\nDoes there exist such a pair with a greatest nondisturbing parameter strictly between zero and one? More precisely, is there a pair and a parameter $t\\in(0,1)$ for which $(A^t,B^t)$ is nondisturbing and every $p\\in(0,1]$ for which $(A^p,B^p)$ is nondisturbing satisfies $p\\le t$?",
+          "title": "Can uniform noise yield a nontrivial nondisturbance degree?",
+          "value": "An interior maximum would show that a positive amount of observable signal can survive the addition of uniform noise while the measurement pair changes from disturbing to nondisturbing."
+        },
+        "zh": {
+          "statement": "设 $A=\\{A_x\\}_{x\\in X}$ 和 $B=\\{B_y\\}_{y\\in Y}$ 是同一非零有限维复希尔伯特空间上的两个 POVM，其结果集 $X$ 和 $Y$ 有限且非空。对两个 POVM 使用同一个非锐参数 $p\\in(0,1]$，并定义\n\n$$\nA^p_x=pA_x+(1-p)\\frac{I}{|X|},\n\\qquad\nB^p_y=pB_y+(1-p)\\frac{I}{|Y|}.\n$$\n\n是否存在这样一对可观测量，使其保持无扰动的最大参数严格介于零与一之间？具体而言，是否存在这样一对可观测量以及 $t\\in(0,1)$，使得 $(A^t,B^t)$ 是无扰动对，并且每个使 $(A^p,B^p)$ 成为无扰动对的 $p\\in(0,1]$ 都满足 $p\\le t$？",
+          "title": "均匀噪声能否产生非平凡的无扰动度？",
+          "value": "一个严格介于零与一之间的最大值将表明，加入均匀噪声可以使测量对由扰动变为无扰动，同时保留一部分原测量的信号。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Arindam Mitra"
+        ],
+        "locator": "Page eight, Table One, nondisturbing-pairs row and degree column. Read with Definition Seven and the discussion after Theorem One on page four, and Definition Five on page three. 第八页表一的无扰动对一行及度数一栏。参见第四页定义七与定理一后的讨论，以及第三页定义五。",
+        "path": "README.md",
+        "prior_credit": "Arindam Mitra marked the question as unknown in his comparison table. He credits Teiko Heinosaari, Takayuki Miyadera and Mário Ziman for the compatibility degree used in the comparison, and Teiko Heinosaari for the definition of the nondisturbing layer. 米特拉在比较表中将此问题标为未知，并引用海诺萨里、宫寺和齐曼给出的相容性度数，以及海诺萨里给出的无扰动层定义。",
+        "revision": "fafd7c09493bf26f75ce8272af8a0fce6ed50d01",
+        "sha256": "06f31635f8ce9ddca4f0266351d494b048b6ab266802f9c5b23109cc6b4b4f08"
+      },
+      "state": "preparing",
+      "target_digest": "0541a1195541ed9668ec9020b3889bd5df2d8bce2b0f9c88de5e6365738ef16d"
+    }
+  }
 }
