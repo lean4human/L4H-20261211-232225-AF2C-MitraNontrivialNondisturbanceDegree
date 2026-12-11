@@ -24,6 +24,30 @@
           "value": "一个严格介于零与一之间的最大值将表明，加入均匀噪声可以使测量对由扰动变为无扰动，同时保留一部分原测量的信号。"
         }
       },
+      "review": {
+        "boundary_cases": "The witness excludes zero and one, while the universal bound includes one and excludes zero. At one the noisy pair is the original pair, so an interior maximum entails that the original pair is disturbing.",
+        "correspondence": {
+          "conclusion": "A pair and an interior parameter exist such that the pair is nondisturbing there, and every positive feasible parameter up to and including one is at most the witness.",
+          "correspondence": "Finite complex matrices represent the operators in common coordinates. Finite Kraus operators give the compatible instrument and its trace dual. The first sum fixes the measured branch effect, and the second sum makes every preserved effect a fixed point.",
+          "definitions": "Definition Five gives the instrument trace characterization and either measurement direction. Definition Seven defines the mixture with a uniform identity effect for each observable. Section Two describes POVM domains and completely positive instruments.",
+          "hypotheses": "The same nonzero finite-dimensional complex Hilbert space supports both normalized finite POVMs. The two outcome sets are nonempty. The shared real parameter is positive and at most one.",
+          "reviewer": "site-review-J_JIDrqN2TGYUksTEEIss5Otus-GvZ8Rm0_XpG2q7_Q",
+          "scope": "The target registers the ordinary nondisturbing row of Table One, using the single shared parameter illustrated in the paper. The table also has a separate row for mutual nondisturbance.",
+          "source_statement": "Mitra’s Table One marks the degree of the nondisturbing layer as unknown. Its caption defines degree by the highest unsharpness parameter. The comparison with compatibility motivates asking for an attained interior value on the common-parameter family."
+        },
+        "dependencies": "The encoding uses Mathlib matrices, complex scalars, finite sums and positive semidefiniteness. Its correspondence to instruments uses the finite-dimensional Kraus representation and the trace dual.",
+        "domains": "Positive natural dimensions and counts encode a nonzero finite-dimensional space and separately chosen finite nonempty outcome sets. The real threshold and tested real parameters have their stated ranges.",
+        "evidence": {
+          "audit_sha256": "5571b0beaa78db9b3e5a35db297d4279433368770748bef59fbf5d83f4f47e37",
+          "owner_pull_request": 1,
+          "proposal_sha256": "dbb6aaf0d5aee76fab86e180009eddb0864dc10c851f4c8e811afb9c5dea9e6c"
+        },
+        "nonvacuity": "Finite nonempty POVMs exist on the stipulated spaces. The actual feasible-parameter set must contain the interior witness, making it nonempty.",
+        "preparer": "site-publication-fafd7c09493bf26f75ce8272af8a0fce6ed50d01",
+        "reviewer": "site-review-J_JIDrqN2TGYUksTEEIss5Otus-GvZ8Rm0_XpG2q7_Q",
+        "source_sha256": "06f31635f8ce9ddca4f0266351d494b048b6ab266802f9c5b23109cc6b4b4f08",
+        "target_digest": "0541a1195541ed9668ec9020b3889bd5df2d8bce2b0f9c88de5e6365738ef16d"
+      },
       "source": {
         "authors": [
           "Arindam Mitra"
@@ -34,7 +58,7 @@
         "revision": "fafd7c09493bf26f75ce8272af8a0fce6ed50d01",
         "sha256": "06f31635f8ce9ddca4f0266351d494b048b6ab266802f9c5b23109cc6b4b4f08"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "0541a1195541ed9668ec9020b3889bd5df2d8bce2b0f9c88de5e6365738ef16d"
     }
   }
