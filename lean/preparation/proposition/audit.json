@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "One-dimensional spaces and singleton outcome sets are within the domain. The zero cases are outside the domain.",
+      "clause": "finite-common-domain",
+      "conclusion": "The resulting domains include all finite complex Hilbert spaces and finite nonempty outcome sets up to coordinates.",
+      "definitions": "Natural counts give finite index sets via Fin, and the square complex matrices act on one chosen orthonormal basis.",
+      "dependencies": "Finite-dimensional orthonormal coordinates and reindexing finite sets preserve positivity, sums and trace statistics.",
+      "hypotheses": "Each of the three strict positivity assumptions implements a nonzero Hilbert space and two nonempty outcome sets.",
+      "nonvacuity": "The domains admit identity-valued singleton POVMs and many higher-dimensional examples. Maximality is a separate obligation.",
+      "quantifiers": "The dimension and two outcome counts are existential, followed by the two observables on the same matrix space.",
+      "scope_and_credit": "Mitra fixes a common dimension in section two and considers two possibly distinct finite outcome sets.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero effects are allowed. With only one outcome, its effect is the identity by normalization.",
+      "clause": "povm-normalization",
+      "conclusion": "These conditions give precisely the positive effects and normalization described in the frozen manuscript.",
+      "definitions": "A POVM is the effect family with the additional condition that its finite sum equals the identity matrix.",
+      "dependencies": "Matrix positive semidefiniteness, finite-sum normalization and identity are supplied by Mathlib.",
+      "hypotheses": "Each family acts on the common space and is normalized over its own nonempty finite outcome set.",
+      "nonvacuity": "The family with every effect the corresponding uniform fraction of the identity meets these requirements.",
+      "quantifiers": "Each effect is required to be positive semidefinite for every outcome of each of the two POVMs.",
+      "scope_and_credit": "The manuscript states the standard POVM requirements for the observables in Mitra’s section two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At one the unsharp version is the original. Approaching zero gives the uniform observable, and zero lies outside the tested domain.",
+      "clause": "shared-uniform-noise",
+      "conclusion": "Substituting either family gives the displayed formula with the correct outcome subscript and denominator.",
+      "definitions": "The definition forms the convex mixture of each effect with its own outcome-count fraction of the identity.",
+      "dependencies": "The real weights are embedded in the complex scalar field for matrix scalar multiplication.",
+      "hypotheses": "The parameter is positive and at most one. Both outcome counts are positive, so the denominators exist.",
+      "nonvacuity": "Each convex mixture is positive and its effects sum to the identity, so it gives a legitimate POVM for every allowed parameter.",
+      "quantifiers": "One real parameter is used in both calls to the noise definition and is shared across every outcome.",
+      "scope_and_credit": "Definition Seven gives the per-observable noise formula. Table One uses a singular parameter, with a shared parameter illustrated by Example One.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The rank bound is a finite natural number shared by the branches through zero padding. An empty Kraus family cannot normalize in positive dimension.",
+      "clause": "instrument-and-measured-statistics",
+      "conclusion": "Cyclicity of trace converts the branch identity into the measured outcome probability for every density operator.",
+      "definitions": "Summing the conjugate-transpose products within a branch gives its effect. Each finite Kraus branch is completely positive.",
+      "dependencies": "Finite-dimensional Kraus representation and cyclicity of trace identify the instrument branches with the matrix encoding.",
+      "hypotheses": "Summing the branch effects over all measured outcomes gives the identity by the normalization of the measured POVM.",
+      "nonvacuity": "The normalization allows completely positive branches whose joint sum is a trace-preserving channel on the common space.",
+      "quantifiers": "A single family of Kraus operators is chosen for the direction, and every measured outcome obeys its branch identity.",
+      "scope_and_credit": "Mitra defines instruments in section two and uses an instrument for the measured POVM in Definition Five and Equation Eight.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The condition includes every outcome including a zero or scalar effect, whose equality follows by linearity and trace preservation.",
+      "clause": "preserved-statistics",
+      "conclusion": "Fixing each preserved effect in the trace dual is equivalent to preserving its probability on every density operator.",
+      "definitions": "The total channel has trace dual given by the double sum of conjugations over outcomes and Kraus indices.",
+      "dependencies": "The trace pairing and finite Kraus formula identify Equation Nine with the fixed-effect matrix equality.",
+      "hypotheses": "The preserved effects are Hermitian because they belong to a POVM. The total channel preserves trace by branch normalization.",
+      "nonvacuity": "Density operators distinguish Hermitian effects because the pure-state expectation values determine a Hermitian matrix.",
+      "quantifiers": "The same instrument is used for every preserved outcome and every input density operator.",
+      "scope_and_credit": "Definition Five and Equation Nine on page three require exactly this all-state preservation of the second observable’s statistics.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An instrument may change with the parameter. At a fixed parameter one feasible direction suffices.",
+      "clause": "either-direction",
+      "conclusion": "The predicate holds if at least one direction is feasible, including the case where both directions are feasible.",
+      "definitions": "The two disjuncts call the same one-way predicate with the observables and outcome counts in opposite orders.",
+      "dependencies": "Both disjuncts use the same finite Kraus characterization of the directional instrument from Definition Five.",
+      "hypotheses": "Both input families are unsharp versions at the same parameter and act on the same space.",
+      "nonvacuity": "The alternatives respect the paper’s symmetric pair membership and impose one complete directional instrument obligation.",
+      "quantifiers": "For a fixed pair and parameter, an instrument may be chosen in either one of the two measurement directions.",
+      "scope_and_credit": "Mitra uses either direction for nondisturbing pairs in Definition Five. Definition Six separately names the both-directions layer.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The witness excludes both endpoints. The universal test includes one, where an originally nondisturbing pair would force the maximum to be one.",
+      "clause": "attained-interior-maximum",
+      "conclusion": "The witness belongs to the nondisturbing parameter set and equals its maximum by the two conditions together.",
+      "definitions": "The degree in this target is the greatest feasible parameter, expressed by feasibility of the witness and an upper bound on every feasible parameter.",
+      "dependencies": "The claim needs the shared noise formula and the paper’s instrument predicate. It assumes no convexity or closedness theorem.",
+      "hypotheses": "The witness is strictly between zero and one. The candidate parameter ranges over the positive interval including one.",
+      "nonvacuity": "Feasibility at the witness prevents an empty parameter set. Actual attainment is required and an upper bound alone is insufficient.",
+      "quantifiers": "There exists one real threshold for the chosen pair. For every positive real feasible parameter at most one, the upper bound applies.",
+      "scope_and_credit": "Mitra’s Table One and its caption pose the degree question. The interior attained threshold formalizes the comparison with the compatibility degree.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "dbb6aaf0d5aee76fab86e180009eddb0864dc10c851f4c8e811afb9c5dea9e6c",
+  "repository": "lean4human/L4H-20261211-232225-AF2C-MitraNontrivialNondisturbanceDegree",
+  "reviewer_operation": "site-review-J_JIDrqN2TGYUksTEEIss5Otus-GvZ8Rm0_XpG2q7_Q",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript includes the common Hilbert space and outcome domains, normalization of each POVM, the noisy effect formula for both observables, the instrument branch and channel conditions, both all-state trace equations, the two alternative directions, and the attained greatest interior parameter. Every item is anchored to the relevant manuscript and Lean text. In the paper, section two gives the finite setting and instruments, Definition Five gives nondisturbance, Definition Seven gives uniform noise, and Table One asks the degree question. The comparison with compatibility and the shared-parameter example support the formulation as an attained positive threshold below one.",
+  "source_digest": "06f31635f8ce9ddca4f0266351d494b048b6ab266802f9c5b23109cc6b4b4f08",
+  "target_id": "proposition"
+}
