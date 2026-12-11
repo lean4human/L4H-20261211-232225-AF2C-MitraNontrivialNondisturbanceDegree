@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $A=\\{A_x\\}_{x\\in X}$ and $B=\\{B_y\\}_{y\\in Y}$ be POVMs on the same nonzero finite-dimensional complex Hilbert space, with finite nonempty outcome sets $X$ and $Y$.",
+      "id": "finite-common-domain",
+      "lean_fragment": "  ∃ d m n : ℕ, 0 < d ∧ 0 < m ∧ 0 < n ∧\n    ∃ (A : Fin m → Matrix (Fin d) (Fin d) ℂ)\n      (B : Fin n → Matrix (Fin d) (Fin d) ℂ),\n      isObservable d m A ∧ isObservable d n B ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A POVM is a family of positive semidefinite effects whose sum is the identity $I$.",
+      "id": "povm-normalization",
+      "lean_fragment": "  let isObservable := fun (d m : ℕ) (A : Fin m → Matrix (Fin d) (Fin d) ℂ) =>\n    (∀ x, (A x).PosSemidef) ∧\n      Finset.univ.sum A = (1 : Matrix (Fin d) (Fin d) ℂ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$p\\in(0,1]$ for both POVMs and set\n\n$$\nA^p_x=pA_x+(1-p)\\frac{I}{|X|},\n\\qquad\nB^p_y=pB_y+(1-p)\\frac{I}{|Y|}.\n$$",
+      "id": "shared-uniform-noise",
+      "lean_fragment": "  let unsharp := fun (d m : ℕ) (A : Fin m → Matrix (Fin d) (Fin d) ℂ)\n      (p : ℝ) (x : Fin m) =>\n    (p : ℂ) • A x + ((1 - (p : ℂ)) / (m : ℂ)) • (1 : Matrix (Fin d) (Fin d) ℂ)\n  let canMeasureWithoutDisturbing := fun (d m n : ℕ)\n      (A : Fin m → Matrix (Fin d) (Fin d) ℂ)\n      (B : Fin n → Matrix (Fin d) (Fin d) ℂ) =>\n    ∃ (r : ℕ) (K : Fin m → Fin r → Matrix (Fin d) (Fin d) ℂ),\n      (∀ x, (Finset.univ.sum fun i => Matrix.conjTranspose (K x i) * K x i) = A x) ∧\n      (∀ y, (Finset.univ.sum fun x => Finset.univ.sum fun i =>\n        Matrix.conjTranspose (K x i) * B y * K x i) = B y)\n  let pairIsNondisturbingAt := fun (d m n : ℕ)\n      (A : Fin m → Matrix (Fin d) (Fin d) ℂ)\n      (B : Fin n → Matrix (Fin d) (Fin d) ℂ) (p : ℝ) =>\n    canMeasureWithoutDisturbing d m n (unsharp d m A p) (unsharp d n B p) ∨\n      canMeasureWithoutDisturbing d n m (unsharp d n B p) (unsharp d m A p)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$C=\\{C_x\\}_{x\\in U}$ and $D=\\{D_y\\}_{y\\in V}$, measuring $C$ without disturbing $D$ means that there exists an instrument $\\{\\mathcal I_x\\}_{x\\in U}$ on the common space. Its branches are completely positive and their sum $\\mathcal I^{\\mathrm{tot}}$ is trace preserving. For every density operator $\\rho$, every $x\\in U$, and every $y\\in V$, it satisfies\n\n$$\n\\operatorname{tr}\\bigl(\\mathcal I_x(\\rho)\\bigr)=\\operatorname{tr}(\\rho C_x),",
+      "id": "instrument-and-measured-statistics",
+      "lean_fragment": "  let canMeasureWithoutDisturbing := fun (d m n : ℕ)\n      (A : Fin m → Matrix (Fin d) (Fin d) ℂ)\n      (B : Fin n → Matrix (Fin d) (Fin d) ℂ) =>\n    ∃ (r : ℕ) (K : Fin m → Fin r → Matrix (Fin d) (Fin d) ℂ),\n      (∀ x, (Finset.univ.sum fun i => Matrix.conjTranspose (K x i) * K x i) = A x) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\rho$, every $x\\in U$, and every $y\\in V$, it satisfies\n\n$$\n\\operatorname{tr}\\bigl(\\mathcal I_x(\\rho)\\bigr)=\\operatorname{tr}(\\rho C_x),\n\\qquad\n\\operatorname{tr}\\bigl(\\mathcal I^{\\mathrm{tot}}(\\rho)D_y\\bigr)=\\operatorname{tr}(\\rho D_y).\n$$",
+      "id": "preserved-statistics",
+      "lean_fragment": "    ∃ (r : ℕ) (K : Fin m → Fin r → Matrix (Fin d) (Fin d) ℂ),\n      (∀ x, (Finset.univ.sum fun i => Matrix.conjTranspose (K x i) * K x i) = A x) ∧\n      (∀ y, (Finset.univ.sum fun x => Finset.univ.sum fun i =>\n        Matrix.conjTranspose (K x i) * B y * K x i) = B y)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The pair $(C,D)$ is nondisturbing if either $C$ can be measured without disturbing $D$ or $D$ can be measured without disturbing $C$.",
+      "id": "either-direction",
+      "lean_fragment": "  let pairIsNondisturbingAt := fun (d m n : ℕ)\n      (A : Fin m → Matrix (Fin d) (Fin d) ℂ)\n      (B : Fin n → Matrix (Fin d) (Fin d) ℂ) (p : ℝ) =>\n    canMeasureWithoutDisturbing d m n (unsharp d m A p) (unsharp d n B p) ∨\n      canMeasureWithoutDisturbing d n m (unsharp d n B p) (unsharp d m A p)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does there exist such a pair with a greatest nondisturbing parameter strictly between zero and one? More precisely, is there a pair and a parameter $t\\in(0,1)$ for which $(A^t,B^t)$ is nondisturbing and every $p\\in(0,1]$ for which $(A^p,B^p)$ is nondisturbing satisfies $p\\le t$?",
+      "id": "attained-interior-maximum",
+      "lean_fragment": "        ∃ t : ℝ, 0 < t ∧ t < 1 ∧ pairIsNondisturbingAt d m n A B t ∧\n          (∀ p : ℝ, 0 < p → p ≤ 1 → pairIsNondisturbingAt d m n A B p → p ≤ t)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-fafd7c09493bf26f75ce8272af8a0fce6ed50d01",
+  "reading": {
+    "en": {
+      "contribution": "The target asks whether some pair of finite measurements has a greatest shared unsharpness parameter strictly between zero and one at which the pair is nondisturbing. That value must be attainable in at least one measurement direction.",
+      "credit": "Arindam Mitra poses the question in Table One of his paper on classicality layers. He cites Teiko Heinosaari, Takayuki Miyadera and Mário Ziman for the compatibility degree and Teiko Heinosaari for the nondisturbing layer.",
+      "motivation": "The compatibility degree gauges how much uniform noise a measurement pair needs to enter the compatibility layer. Mitra asks whether a corresponding threshold exists for the nondisturbing layer.",
+      "statement": "Let $A=\\{A_x\\}_{x\\in X}$ and $B=\\{B_y\\}_{y\\in Y}$ be POVMs on the same nonzero finite-dimensional complex Hilbert space, with finite nonempty outcome sets $X$ and $Y$. Use the same unsharpness parameter $p\\in(0,1]$ for both POVMs and set\n\n$$\nA^p_x=pA_x+(1-p)\\frac{I}{|X|},\n\\qquad\nB^p_y=pB_y+(1-p)\\frac{I}{|Y|}.\n$$\n\nDoes there exist such a pair with a greatest nondisturbing parameter strictly between zero and one? More precisely, is there a pair and a parameter $t\\in(0,1)$ for which $(A^t,B^t)$ is nondisturbing and every $p\\in(0,1]$ for which $(A^p,B^p)$ is nondisturbing satisfies $p\\le t$?",
+      "title": "Can uniform noise yield a nontrivial nondisturbance degree?"
+    },
+    "zh": {
+      "contribution": "冻结目标询问一对有限结果的测量能否在共同非锐参数严格介于零和一时取得无扰动的最大可行参数。该参数处至少有一个测量方向存在保持另一测量统计的量子仪器。",
+      "credit": "阿林达姆·米特拉在讨论经典性层次的论文表一中提出该问题。他引用泰科·海诺萨里、宫寺隆之和马里奥·齐曼给出的相容性度数，并将无扰动层的定义归于泰科·海诺萨里。",
+      "motivation": "相容性度数衡量一对测量需要加入多少均匀噪声才能进入相容层。米特拉在比较表中询问无扰动层是否也有这样的度数。",
+      "statement": "设 $A=\\{A_x\\}_{x\\in X}$ 和 $B=\\{B_y\\}_{y\\in Y}$ 是同一非零有限维复希尔伯特空间上的两个 POVM，其结果集 $X$ 和 $Y$ 有限且非空。对两个 POVM 使用同一个非锐参数 $p\\in(0,1]$，并定义\n\n$$\nA^p_x=pA_x+(1-p)\\frac{I}{|X|},\n\\qquad\nB^p_y=pB_y+(1-p)\\frac{I}{|Y|}.\n$$\n\n是否存在这样一对可观测量，使其保持无扰动的最大参数严格介于零与一之间？具体而言，是否存在这样一对可观测量以及 $t\\in(0,1)$，使得 $(A^t,B^t)$ 是无扰动对，并且每个使 $(A^p,B^p)$ 成为无扰动对的 $p\\in(0,1]$ 都满足 $p\\le t$？",
+      "title": "均匀噪声能否产生非平凡的无扰动度？"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-232225-AF2C-MitraNontrivialNondisturbanceDegree",
+  "review_scope": {
+    "boundary_cases": "The witness excludes zero and one, while the universal bound includes one and excludes zero. At one the noisy pair is the original pair, so an interior maximum entails that the original pair is disturbing.",
+    "correspondence": {
+      "conclusion": "A pair and an interior parameter exist such that the pair is nondisturbing there, and every positive feasible parameter up to and including one is at most the witness.",
+      "correspondence": "Finite complex matrices represent the operators in common coordinates. Finite Kraus operators give the compatible instrument and its trace dual. The first sum fixes the measured branch effect, and the second sum makes every preserved effect a fixed point.",
+      "definitions": "Definition Five gives the instrument trace characterization and either measurement direction. Definition Seven defines the mixture with a uniform identity effect for each observable. Section Two describes POVM domains and completely positive instruments.",
+      "hypotheses": "The same nonzero finite-dimensional complex Hilbert space supports both normalized finite POVMs. The two outcome sets are nonempty. The shared real parameter is positive and at most one.",
+      "reviewer": "site-review-J_JIDrqN2TGYUksTEEIss5Otus-GvZ8Rm0_XpG2q7_Q",
+      "scope": "The target registers the ordinary nondisturbing row of Table One, using the single shared parameter illustrated in the paper. The table also has a separate row for mutual nondisturbance.",
+      "source_statement": "Mitra’s Table One marks the degree of the nondisturbing layer as unknown. Its caption defines degree by the highest unsharpness parameter. The comparison with compatibility motivates asking for an attained interior value on the common-parameter family."
+    },
+    "dependencies": "The encoding uses Mathlib matrices, complex scalars, finite sums and positive semidefiniteness. Its correspondence to instruments uses the finite-dimensional Kraus representation and the trace dual.",
+    "domains": "Positive natural dimensions and counts encode a nonzero finite-dimensional space and separately chosen finite nonempty outcome sets. The real threshold and tested real parameters have their stated ranges.",
+    "nonvacuity": "Finite nonempty POVMs exist on the stipulated spaces. The actual feasible-parameter set must contain the interior witness, making it nonempty.",
+    "preparer": "site-publication-fafd7c09493bf26f75ce8272af8a0fce6ed50d01",
+    "reviewer": "site-review-J_JIDrqN2TGYUksTEEIss5Otus-GvZ8Rm0_XpG2q7_Q",
+    "source_sha256": "06f31635f8ce9ddca4f0266351d494b048b6ab266802f9c5b23109cc6b4b4f08",
+    "target_digest": "0541a1195541ed9668ec9020b3889bd5df2d8bce2b0f9c88de5e6365738ef16d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Arindam Mitra"
+    ],
+    "locator": "Page eight, Table One, nondisturbing-pairs row and degree column. Read with Definition Seven and the discussion after Theorem One on page four, and Definition Five on page three. 第八页表一的无扰动对一行及度数一栏。参见第四页定义七与定理一后的讨论，以及第三页定义五。",
+    "path": "README.md",
+    "prior_credit": "Arindam Mitra marked the question as unknown in his comparison table. He credits Teiko Heinosaari, Takayuki Miyadera and Mário Ziman for the compatibility degree used in the comparison, and Teiko Heinosaari for the definition of the nondisturbing layer. 米特拉在比较表中将此问题标为未知，并引用海诺萨里、宫寺和齐曼给出的相容性度数，以及海诺萨里给出的无扰动层定义。",
+    "revision": "fafd7c09493bf26f75ce8272af8a0fce6ed50d01",
+    "sha256": "06f31635f8ce9ddca4f0266351d494b048b6ab266802f9c5b23109cc6b4b4f08"
+  },
+  "source_digest": "06f31635f8ce9ddca4f0266351d494b048b6ab266802f9c5b23109cc6b4b4f08",
+  "sources": {
+    "README.md": {
+      "sha256": "06f31635f8ce9ddca4f0266351d494b048b6ab266802f9c5b23109cc6b4b4f08"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let isObservable := fun (d m : ℕ) (A : Fin m → Matrix (Fin d) (Fin d) ℂ) =>\n    (∀ x, (A x).PosSemidef) ∧\n      Finset.univ.sum A = (1 : Matrix (Fin d) (Fin d) ℂ)\n  let unsharp := fun (d m : ℕ) (A : Fin m → Matrix (Fin d) (Fin d) ℂ)\n      (p : ℝ) (x : Fin m) =>\n    (p : ℂ) • A x + ((1 - (p : ℂ)) / (m : ℂ)) • (1 : Matrix (Fin d) (Fin d) ℂ)\n  let canMeasureWithoutDisturbing := fun (d m n : ℕ)\n      (A : Fin m → Matrix (Fin d) (Fin d) ℂ)\n      (B : Fin n → Matrix (Fin d) (Fin d) ℂ) =>\n    ∃ (r : ℕ) (K : Fin m → Fin r → Matrix (Fin d) (Fin d) ℂ),\n      (∀ x, (Finset.univ.sum fun i => Matrix.conjTranspose (K x i) * K x i) = A x) ∧\n      (∀ y, (Finset.univ.sum fun x => Finset.univ.sum fun i =>\n        Matrix.conjTranspose (K x i) * B y * K x i) = B y)\n  let pairIsNondisturbingAt := fun (d m n : ℕ)\n      (A : Fin m → Matrix (Fin d) (Fin d) ℂ)\n      (B : Fin n → Matrix (Fin d) (Fin d) ℂ) (p : ℝ) =>\n    canMeasureWithoutDisturbing d m n (unsharp d m A p) (unsharp d n B p) ∨\n      canMeasureWithoutDisturbing d n m (unsharp d n B p) (unsharp d m A p)\n  ∃ d m n : ℕ, 0 < d ∧ 0 < m ∧ 0 < n ∧\n    ∃ (A : Fin m → Matrix (Fin d) (Fin d) ℂ)\n      (B : Fin n → Matrix (Fin d) (Fin d) ℂ),\n      isObservable d m A ∧ isObservable d n B ∧\n        ∃ t : ℝ, 0 < t ∧ t < 1 ∧ pairIsNondisturbingAt d m n A B t ∧\n          (∀ p : ℝ, 0 < p → p ≤ 1 → pairIsNondisturbingAt d m n A B p → p ≤ t)\n",
+    "state": "preparing",
+    "target_digest": "0541a1195541ed9668ec9020b3889bd5df2d8bce2b0f9c88de5e6365738ef16d"
+  },
+  "target_id": "proposition"
+}
