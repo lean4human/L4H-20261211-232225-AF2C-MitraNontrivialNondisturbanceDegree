@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The positivity assumptions exclude the zero dimensional space and empty outcome sets while permitting dimension or outcome count one.",
+      "clause": "common-space-and-outcomes",
+      "conclusion": "The witness consists of a pair of indexed families on one space with each satisfying the observable condition in the following conjuncts.",
+      "definitions": "An orthonormal basis puts the common Hilbert space in complex matrix coordinates, and finite enumerations index the two effect families.",
+      "dependencies": "Finite dimensional orthonormal coordinates and finite outcome enumerations preserve matrix products, traces and positivity.",
+      "hypotheses": "The dimension and both outcome counts are strictly positive, and both families act on matrices of the same size.",
+      "nonvacuity": "For each allowed dimension there are density operators, and each allowed index set has at least one effect slot.",
+      "quantifiers": "The dimension, the two outcome counts and the two effect families are all existentially chosen before the parameter is selected.",
+      "scope_and_credit": "Section Two, subsection A of Mitra’s paper fixes the finite dimensional setting and gives the separate outcome sets for each observable.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero individual effects are allowed, with all outcomes retained in the sum and the total still equal to the identity.",
+      "clause": "positive-normalized-effects",
+      "conclusion": "The observable predicate is imposed on both witnesses before the formula considers noisy effects and any nondisturbance requirement.",
+      "definitions": "The local observable predicate uses matrix positive semidefiniteness with the scoped complex order and equality to the identity matrix.",
+      "dependencies": "The scoped complex order treats nonnegative real numbers as the positive cone inside the complex numbers, as required by matrix positivity.",
+      "hypotheses": "The effect families have the common dimension and their respective finite outcome sets from the outer existential quantifiers.",
+      "nonvacuity": "The identity on a positive dimensional space is nonzero, so normalizing the sum forces at least one nonzero effect.",
+      "quantifiers": "For every outcome of each chosen family the corresponding effect is positive semidefinite, and normalization sums over all outcomes.",
+      "scope_and_credit": "Mitra works with POVMs in Section Two, subsection A. The Lean scope annotation supplies the matrix positivity instance for this convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At one this construction returns the original observables. Zero is excluded from the tested interval by Definition Seven.",
+      "clause": "common-uniform-noise",
+      "conclusion": "The target applies the same linear noise transformation to both observables, with the denominator determined by the corresponding outcome set.",
+      "definitions": "Each noisy effect is the original effect times the parameter plus the identity weighted by the complementary fraction divided by the outcome count.",
+      "dependencies": "The real parameter and the natural outcome count are cast into the complex scalars used for the matrices, preserving the real weights.",
+      "hypotheses": "The two outcome counts are positive. Every parameter considered for feasibility is positive and at most one.",
+      "nonvacuity": "The weights are nonnegative in the tested interval and the effects sum to the identity after normalization, so the noisy families are POVMs.",
+      "quantifiers": "Once one real parameter is chosen, the construction applies it to every effect of each observable in the pair.",
+      "scope_and_credit": "Definition Seven supplies the per-observable formula. The Table One caption uses a single parameter, as does the page-five compatibility example.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero branch can be expressed by zero Kraus operators. Zero padding gives a common finite length for all outcome branches.",
+      "clause": "instrument-and-measurement-statistics",
+      "conclusion": "The adjoint sums per outcome encode the equality of the instrument’s outcome probabilities with the POVM probabilities on every density operator.",
+      "definitions": "Each completely positive branch acts by summing its Kraus conjugations. Its adjoint evaluated at the identity gives the measured effect.",
+      "dependencies": "Finite Kraus representation, cyclicity of the trace and separation by pure states give the branch probability equivalence.",
+      "hypotheses": "The instrument acts on the common finite dimensional space, and the measured effects form a normalized POVM.",
+      "nonvacuity": "Summing the per-outcome equalities produces the identity, which makes the total map trace preserving and precludes an all-zero instrument.",
+      "quantifiers": "One instrument is existentially chosen for a direction and its first family of equalities is required for every measured outcome.",
+      "scope_and_credit": "Mitra’s Section Two, subsection C defines instruments and Definition Five uses its measurement probability equality in equation eight.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Preservation of the identity follows from normalization, so scalar effects give no extra restriction on the channel.",
+      "clause": "preservation-of-other-observable",
+      "conclusion": "The total adjoint fixes each effect of the second observable, which is equivalent to keeping every one of its outcome probabilities.",
+      "definitions": "The adjoint of the total instrument is the sum over all measured outcomes and all Kraus indices of the adjoint conjugations.",
+      "dependencies": "Cyclicity of trace gives the adjoint formula and equality of expectations on all density operators determines the Hermitian effects.",
+      "hypotheses": "The branches are those of the instrument implementing the first observable, and the second observable acts on the same space.",
+      "nonvacuity": "The equation concerns the total channel and retains a separate constraint for each outcome of the preserved observable.",
+      "quantifiers": "The preservation equality holds for every outcome of the other observable and compares all density operators using the same instrument.",
+      "scope_and_credit": "Definition Five and equation nine of Mitra’s paper give this condition. Definition Eight also states the equivalent dual-channel convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Pairs for which both directions hold also satisfy the disjunction and therefore belong to the nondisturbing layer.",
+      "clause": "either-measurement-direction",
+      "conclusion": "Satisfaction of either direction is sufficient for the pair to belong to the nondisturbing layer.",
+      "definitions": "The two disjuncts exchange the measured and preserved POVMs and also exchange the corresponding outcome counts.",
+      "dependencies": "Each disjunct uses the same two Kraus equalities with its own direction and its own existential instrument.",
+      "hypotheses": "Both disjuncts apply to noisy POVMs at the same parameter and on the same Hilbert space.",
+      "nonvacuity": "Each successful disjunct requires an instrument that implements the chosen measured POVM and preserves the effects of the other POVM.",
+      "quantifiers": "For each tested parameter the pair needs a witnessing instrument for at least one of the two measurement directions.",
+      "scope_and_credit": "The paragraph following equation nine in Definition Five gives the disjunction and cites Teiko Heinosaari for the layer definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The universal bound tests one, and feasibility at one contradicts an interior maximum. Zero is outside the tested range.",
+      "clause": "attained-interior-maximum",
+      "conclusion": "Every feasible parameter is at most the candidate, and feasibility at the candidate makes this bound an attained maximum.",
+      "definitions": "The highest feasible parameter means a member of the feasible set that is an upper bound for all of its members.",
+      "dependencies": "The maximum condition uses the real order and the direction disjunction directly, without assuming threshold existence from a topological claim.",
+      "hypotheses": "The candidate is positive and strictly below one and must pass the nondisturbance predicate for the chosen pair.",
+      "nonvacuity": "The candidate itself must be feasible, so the feasible set has a witness and the upper bound alone cannot satisfy the target.",
+      "quantifiers": "For the same chosen pair there exists a candidate real parameter, and every feasible parameter in the positive unit interval is considered.",
+      "scope_and_credit": "Table One marks the degree unknown for nondisturbing pairs, and its caption describes the degree as the highest parameter in the layer.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "2da8bec6bbb261fe7328db8e2dac604a351bb76950bd32b2abe95301b96e1286",
+  "repository": "lean4human/L4H-20261211-232225-AF2C-MitraNontrivialNondisturbanceDegree",
+  "reviewer_operation": "site-review-PHni9M-xK_C0nuz0NE6QnXrq6uoXVgIOXGi1MPlztR0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The nondisturbing row and degree column of Table One, read with the caption, the compatibility discussion on page four and the common parameter example on page five, support the interior maximum question. Section Two supplies finite dimensional observables and instruments. Definition Five fixes the either-direction criterion through the instrument statistics and effect preservation, and Definition Seven fixes the noise map and feasible parameter interval. The target retains both quantifiers of the greatest-value condition, including a feasible witness, and formalizes the common parameter interpretation of the caption.",
+  "source_digest": "9c4eed14f0f355cf1c6554d7d851b476b08a569c8b8e0a70701fb9178ed1f3e4",
+  "target_id": "proposition"
+}

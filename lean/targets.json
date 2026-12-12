@@ -24,6 +24,30 @@
           "value": "一个严格介于零与一之间的最大值将表明，加入均匀噪声可以使测量对由扰动变为无扰动，同时保留一部分原测量的信号。"
         }
       },
+      "review": {
+        "boundary_cases": "The tested parameter range excludes zero and includes one as in Definition Seven. The candidate maximum excludes both endpoints. Positivity of dimension and outcome counts ensures states exist and the uniform noise denominators are nonzero.",
+        "correspondence": {
+          "conclusion": "Some pair attains a nondisturbing parameter strictly between zero and one, and that parameter bounds every feasible positive parameter up to and including one for the same pair.",
+          "correspondence": "Orthonormal coordinates encode effects as complex matrices, and finite Kraus representations convert the two trace conditions into the corresponding adjoint matrix equalities. The target checks attainment and the upper bound separately.",
+          "definitions": "Section Two fixes finite dimensional observables and defines instruments. Definition Five gives the measurement and preservation trace equations and permits either direction. Definition Seven adds identity noise normalized by the outcome count.",
+          "hypotheses": "The observable pair has a common nonzero finite dimensional complex Hilbert space and each observable has its own finite nonempty outcome set. The noise model uses one real parameter in the positive unit interval for both observables.",
+          "reviewer": "site-review-PHni9M-xK_C0nuz0NE6QnXrq6uoXVgIOXGi1MPlztR0",
+          "scope": "The formalization uses the single parameter in the caption and the common parameter convention visible in the compatibility example on page five. The open question concerns the nondisturbing layer defined by either direction.",
+          "source_statement": "Table One in Mitra’s paper marks the degree of the nondisturbing layer as unknown and describes the degree as the highest unsharpness parameter for which the modified pair lies in that layer."
+        },
+        "dependencies": "Finite dimensional completely positive maps admit a finite Kraus representation, and density operators separate Hermitian effects. Mathlib supplies the complex matrix operations and the scoped complex order used for positive semidefiniteness.",
+        "domains": "The Hilbert space dimension and both outcome counts are positive natural numbers. The observables are indexed by the corresponding finite sets, the instrument acts on the same space, and the common parameter is real.",
+        "evidence": {
+          "audit_sha256": "954fbb1b9666c73c447d9be4ca654738fcb537a48a86f6ba21e12901a65bb1b8",
+          "owner_pull_request": 2,
+          "proposal_sha256": "2da8bec6bbb261fe7328db8e2dac604a351bb76950bd32b2abe95301b96e1286"
+        },
+        "nonvacuity": "The target demands actual POVMs and a witnessing instrument in at least one direction at the candidate parameter. The universal bound compares against each feasible parameter for those same POVMs, including the candidate itself.",
+        "preparer": "site-publication-e04abf7500942abd0216b726bdd781a4c88ded12",
+        "reviewer": "site-review-PHni9M-xK_C0nuz0NE6QnXrq6uoXVgIOXGi1MPlztR0",
+        "source_sha256": "9c4eed14f0f355cf1c6554d7d851b476b08a569c8b8e0a70701fb9178ed1f3e4",
+        "target_digest": "f80134935c4508901ae72dade5ff114036746711720dafbb4d534e1bacf4f4d8"
+      },
       "source": {
         "authors": [
           "Arindam Mitra"
@@ -34,7 +58,7 @@
         "revision": "e04abf7500942abd0216b726bdd781a4c88ded12",
         "sha256": "9c4eed14f0f355cf1c6554d7d851b476b08a569c8b8e0a70701fb9178ed1f3e4"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f80134935c4508901ae72dade5ff114036746711720dafbb4d534e1bacf4f4d8"
     }
   }
