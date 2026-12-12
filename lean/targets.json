@@ -31,11 +31,11 @@
         "locator": "Page eight, Table One, nondisturbing-pairs row and degree column. Read with Definition Seven and the discussion after Theorem One on page four, and Definition Five on page three. 第八页表一的无扰动对一行及度数一栏。参见第四页定义七与定理一后的讨论，以及第三页定义五。",
         "path": "README.md",
         "prior_credit": "Arindam Mitra marked the question as unknown in his comparison table. He credits Teiko Heinosaari, Takayuki Miyadera and Mário Ziman for the compatibility degree used in the comparison, and Teiko Heinosaari for the definition of the nondisturbing layer. 米特拉在比较表中将此问题标为未知，并引用海诺萨里、宫寺和齐曼给出的相容性度数，以及海诺萨里给出的无扰动层定义。",
-        "revision": "fafd7c09493bf26f75ce8272af8a0fce6ed50d01",
-        "sha256": "06f31635f8ce9ddca4f0266351d494b048b6ab266802f9c5b23109cc6b4b4f08"
+        "revision": "e04abf7500942abd0216b726bdd781a4c88ded12",
+        "sha256": "9c4eed14f0f355cf1c6554d7d851b476b08a569c8b8e0a70701fb9178ed1f3e4"
       },
       "state": "preparing",
-      "target_digest": "0541a1195541ed9668ec9020b3889bd5df2d8bce2b0f9c88de5e6365738ef16d"
+      "target_digest": "f80134935c4508901ae72dade5ff114036746711720dafbb4d534e1bacf4f4d8"
     }
   }
 }
