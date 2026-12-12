@@ -1,5 +1,6 @@
 import Mathlib
 
+open scoped ComplexOrder in
 def wishpool_target_prop : Prop :=
   let isObservable := fun (d m : ℕ) (A : Fin m → Matrix (Fin d) (Fin d) ℂ) =>
     (∀ x, (A x).PosSemidef) ∧
